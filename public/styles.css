@@ -1411,45 +1411,81 @@ body[data-page="method"] .home-view > [data-page="method"] {
 }
 
 /* ==========================================================================
-   Ambient background（随页面变化的氛围光）
+   Ambient background（三层氛围光 + 点阵纹理，随页面换色换位）
    ========================================================================== */
+body {
+  --dot: rgba(72, 44, 50, .13);
+  --a1-x: 92%; --a1-y: -10%;
+  --a2-x: -14%; --a2-y: 20%;
+  --a3-x: 50%; --a3-y: 118%;
+}
+:root[data-theme="dark"] body {
+  --dot: rgba(244, 224, 219, .10);
+}
+
+/* 分诊工具：右上酒红 + 左下青 */
 body[data-page="tool"] {
-  --ambient-1: rgba(137, 46, 69, .085);
-  --ambient-2: rgba(13, 116, 102, .045);
+  --ambient-1: rgba(137, 46, 69, .22);
+  --ambient-2: rgba(13, 116, 102, .13);
+  --ambient-3: rgba(167, 110, 19, .10);
 }
+/* 四种方向：左上琥珀 + 右侧酒红 + 左下青 */
 body[data-page="patterns"] {
-  --ambient-1: rgba(167, 110, 19, .085);
-  --ambient-2: rgba(137, 46, 69, .05);
+  --ambient-1: rgba(167, 110, 19, .22);
+  --ambient-2: rgba(137, 46, 69, .15);
+  --ambient-3: rgba(13, 116, 102, .10);
+  --a1-x: 6%; --a1-y: -12%;
+  --a2-x: 108%; --a2-y: 46%;
+  --a3-x: 12%; --a3-y: 112%;
 }
+/* 安全边界：左下青绿 + 右上金色 */
 body[data-page="safety"] {
-  --ambient-1: rgba(13, 116, 102, .08);
-  --ambient-2: rgba(167, 110, 19, .045);
+  --ambient-1: rgba(13, 116, 102, .20);
+  --ambient-2: rgba(167, 110, 19, .14);
+  --ambient-3: rgba(137, 46, 69, .09);
+  --a1-x: -12%; --a1-y: 92%;
+  --a2-x: 94%; --a2-y: -6%;
+  --a3-x: 60%; --a3-y: 30%;
 }
+/* 推理方法：右上靛蓝 + 左下酒红 */
 body[data-page="method"] {
-  --ambient-1: rgba(36, 94, 132, .075);
-  --ambient-2: rgba(137, 46, 69, .05);
+  --ambient-1: rgba(42, 92, 148, .20);
+  --ambient-2: rgba(137, 46, 69, .14);
+  --ambient-3: rgba(13, 116, 102, .10);
+  --a1-x: 86%; --a1-y: -8%;
+  --a2-x: -10%; --a2-y: 76%;
+  --a3-x: 40%; --a3-y: 110%;
 }
 :root[data-theme="dark"] body[data-page="tool"] {
-  --ambient-1: rgba(184, 75, 99, .16);
-  --ambient-2: rgba(20, 148, 130, .09);
+  --ambient-1: rgba(196, 79, 110, .28);
+  --ambient-2: rgba(20, 148, 130, .18);
+  --ambient-3: rgba(196, 134, 32, .13);
 }
 :root[data-theme="dark"] body[data-page="patterns"] {
-  --ambient-1: rgba(196, 134, 32, .14);
-  --ambient-2: rgba(184, 75, 99, .1);
+  --ambient-1: rgba(196, 134, 32, .26);
+  --ambient-2: rgba(196, 79, 110, .18);
+  --ambient-3: rgba(20, 148, 130, .12);
 }
 :root[data-theme="dark"] body[data-page="safety"] {
-  --ambient-1: rgba(20, 148, 130, .14);
-  --ambient-2: rgba(196, 134, 32, .08);
+  --ambient-1: rgba(20, 148, 130, .24);
+  --ambient-2: rgba(196, 134, 32, .16);
+  --ambient-3: rgba(196, 79, 110, .12);
 }
 :root[data-theme="dark"] body[data-page="method"] {
-  --ambient-1: rgba(64, 128, 176, .16);
-  --ambient-2: rgba(184, 75, 99, .1);
+  --ambient-1: rgba(78, 140, 196, .26);
+  --ambient-2: rgba(196, 79, 110, .16);
+  --ambient-3: rgba(20, 148, 130, .13);
 }
 
 body {
-  background:
-    radial-gradient(1100px 700px at 104% -6%, var(--ambient-1), transparent 62%),
-    radial-gradient(900px 620px at -10% 34%, var(--ambient-2), transparent 66%),
-    var(--page);
+  background-color: var(--page);
+  background-image:
+    radial-gradient(1200px 780px at var(--a1-x) var(--a1-y), var(--ambient-1), transparent 56%),
+    radial-gradient(1040px 720px at var(--a2-x) var(--a2-y), var(--ambient-2), transparent 60%),
+    radial-gradient(900px 900px at var(--a3-x) var(--a3-y), var(--ambient-3), transparent 58%),
+    radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: auto, auto, auto, 26px 26px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-attachment: fixed, fixed, fixed, scroll;
   transition: background-color .5s ease;
 }
