@@ -1,0 +1,237 @@
+/* ==========================================================================
+   HemoLens — print-only clinical conversation summary
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 11mm 12mm 11mm;
+}
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #231a1c !important;
+    min-height: 0 !important;
+  }
+  body {
+    font-size: 9pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body > *:not(#print-root) { display: none !important; }
+  #print-root {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #231a1c !important;
+  }
+}
+
+.print-root { display: none; }
+
+.print-sheet {
+  width: 100%;
+  margin: 0 auto;
+  color: #231a1c;
+  background: #fff;
+  font-family: "Manrope Variable", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.5;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.print-sheet * { box-sizing: border-box; }
+.print-sheet p, .print-sheet h1, .print-sheet h2, .print-sheet h3, .print-sheet ul, .print-sheet ol, .print-sheet table { margin: 0; }
+
+.pr-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8mm;
+  padding-bottom: 4mm;
+  border-bottom: 1.4pt solid #642437;
+}
+.pr-brand { display: flex; align-items: center; gap: 3mm; }
+.pr-logo {
+  width: 11mm;
+  height: 11mm;
+  border-radius: 3mm;
+  background: linear-gradient(145deg, #8c3047, #5b2031);
+  color: #fff8f2;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+.pr-logo svg { width: 7mm; height: 7mm; }
+.pr-brand > div { display: flex; flex-direction: column; gap: .3mm; }
+.pr-brand strong { font-size: 14pt; letter-spacing: -.055em; line-height: 1; color: #3a1b24; }
+.pr-brand span { font-family: "Plex Mono", "Cascadia Mono", Consolas, monospace; font-size: 5.6pt; letter-spacing: .13em; color: #9a7e81; }
+.pr-meta { display: flex; flex: 0 1 72mm; min-width: 0; flex-direction: column; align-items: flex-end; gap: .5mm; text-align: right; font-family: "Plex Mono", "Cascadia Mono", Consolas, monospace; font-size: 6pt; color: #8f777b; line-height: 1.5; }
+.pr-meta strong { color: #6f5056; font-weight: 500; font-size: 6.2pt; }
+
+.pr-title { padding: 5mm 0 3mm; }
+.pr-eyebrow { display: block; color: #8c3047; font-family: "Plex Mono", "Cascadia Mono", Consolas, monospace; font-size: 5.7pt; font-weight: 500; letter-spacing: .08em; }
+.pr-title h1 {
+  margin-top: 2.2mm;
+  max-width: 170mm;
+  font-family: "Newsreader Variable", "Songti SC", "SimSun", serif;
+  font-size: 21pt;
+  line-height: 1.23;
+  letter-spacing: -.045em;
+  font-weight: 600;
+  color: #251a1c;
+}
+.pr-title p { margin-top: 2.3mm; max-width: 176mm; color: #5d4b4e; font-size: 8.5pt; line-height: 1.6; }
+
+.pr-status { display: flex; flex-wrap: wrap; gap: 1.5mm; padding: 0 0 3.2mm; }
+.pr-status span {
+  display: inline-block;
+  padding: 1.2mm 2mm;
+  border: .4pt solid #dacbc6;
+  border-radius: 1.2mm;
+  color: #6d595c;
+  font-size: 6.3pt;
+  line-height: 1.35;
+}
+.pr-status .pr-status-strong { border-color: #c78b98; background: #fbefef; color: #73253a; font-weight: 650; }
+
+.pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 3mm; break-inside: avoid; }
+.pr-block { break-inside: avoid; }
+.pr-block h2, .pr-section h2 {
+  margin-bottom: 2mm;
+  padding-bottom: 1.2mm;
+  border-bottom: .5pt solid #d9cbc6;
+  color: #5a3a41;
+  font-size: 8.3pt;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.pr-table { width: 100%; border-collapse: collapse; font-size: 7.2pt; line-height: 1.45; }
+.pr-table th {
+  padding: 1.3mm 1.5mm;
+  border-bottom: .6pt solid #cdbbb5;
+  color: #8d7277;
+  font-size: 6pt;
+  font-weight: 600;
+  text-align: left;
+}
+.pr-table td { padding: 1.35mm 1.5mm; border-bottom: .4pt solid #eaded9; color: #47383b; vertical-align: top; }
+.pr-table tr:last-child td { border-bottom: .5pt solid #d9cbc6; }
+.pr-table td:nth-child(2) { font-family: "Plex Mono", "Cascadia Mono", Consolas, monospace; font-size: 6.8pt; white-space: nowrap; }
+.pr-table th:nth-child(2) { width: 29mm; }
+.pr-table th:nth-child(3) { width: 32mm; }
+.pr-small { margin-top: 1.6mm !important; color: #8d7a7d; font-size: 6.2pt; line-height: 1.5; }
+
+.pr-direction {
+  padding: 3.5mm;
+  border: .5pt solid #e2cfd2;
+  border-radius: 2mm;
+  background: #fcf6f4;
+}
+.pr-direction h2 { border-bottom-color: #e4cfd3; color: #73253a; }
+.pr-direction-name {
+  font-family: "Newsreader Variable", "Songti SC", "SimSun", serif;
+  color: #4e1b2a;
+  font-size: 14pt;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+}
+.pr-direction > p { margin-top: 1.7mm; color: #655154; font-size: 7.2pt; line-height: 1.55; }
+.pr-score-line { display: flex; align-items: baseline; justify-content: space-between; gap: 5mm; margin-top: 3mm; color: #8d7277; font-size: 6.3pt; }
+.pr-score-line strong { color: #7b2d41; font-family: "Plex Mono", "Cascadia Mono", Consolas, monospace; font-size: 7pt; font-weight: 500; }
+.pr-score-bar { height: 1.4mm; margin-top: 1.3mm; border-radius: 3mm; background: #ecddd9; overflow: hidden; }
+.pr-score-bar span { display: block; height: 100%; border-radius: inherit; background: #8c3047; }
+
+.pr-section { margin-top: 3.6mm; break-inside: avoid; }
+.pr-section > h2 { margin-bottom: 2mm; }
+.pr-evidence { display: flex; flex-direction: column; gap: 1.8mm; }
+.pr-evidence-item { display: flex; align-items: flex-start; gap: 2mm; }
+.pr-evidence-marker { flex: 0 0 auto; color: #8c3047; font-size: 6.5pt; line-height: 1.5; }
+.pr-evidence-item > div { flex: 1; min-width: 0; }
+.pr-evidence-item strong { color: #413236; font-size: 7.4pt; font-weight: 650; }
+.pr-evidence-item em { margin-left: 1.5mm; padding: .3mm 1mm; border-radius: .8mm; background: #e9f2ee; color: #2c6e59; font-size: 5.5pt; font-style: normal; white-space: nowrap; }
+.pr-evidence-item p { margin-top: .5mm; color: #6f5c5f; font-size: 6.8pt; line-height: 1.55; }
+.pr-two-col { column-count: 2; column-gap: 6mm; margin: 0 !important; padding-left: 4mm; }
+.pr-two-col li { break-inside: avoid; margin-bottom: 1.6mm; color: #665357; font-size: 6.9pt; line-height: 1.5; }
+.pr-two-col strong { color: #453539; font-weight: 650; }
+.pr-numbered { display: flex; flex-direction: column; gap: 1.3mm; padding-left: 4.5mm; }
+.pr-numbered li { padding-left: .7mm; color: #5f4c50; font-size: 6.9pt; line-height: 1.52; break-inside: avoid; }
+.pr-numbered li > strong { color: #3f3134; font-weight: 650; }
+.pr-numbered li > em { margin-left: 1.2mm; color: #9b727b; font-size: 5.5pt; font-style: normal; white-space: nowrap; }
+.pr-numbered li > span { display: block; margin-top: .3mm; color: #7c686c; font-size: 6.3pt; }
+.pr-numbered-compact li { font-size: 6.8pt; }
+.pr-safety-list { margin: 0 !important; padding-left: 4mm; }
+.pr-safety-list li { margin-bottom: 1.4mm; color: #5f4c50; font-size: 6.7pt; line-height: 1.5; break-inside: avoid; }
+
+.pr-emergency { padding: 2.5mm 3.5mm; border: .5pt solid #e5c8c1; border-radius: 1.8mm; background: #fdf2ef; break-inside: avoid; }
+.pr-emergency h2 { color: #953e35; border-bottom-color: #ecd4ce; }
+.pr-emergency p { color: #695558; font-size: 6.9pt; line-height: 1.6; }
+.pr-emergency .pr-fineprint { margin-top: 1.6mm !important; padding-top: 1.2mm; border-top: .4pt solid #ecd4ce; color: #8a6c70; font-size: 5.4pt; line-height: 1.45; }
+.pr-emergency .pr-fineprint strong { color: #75575c; font-weight: 650; }
+
+@media print {
+  .pr-head { break-after: avoid; }
+  .pr-title { break-after: avoid; }
+  .pr-grid, .pr-direction, .pr-block, .pr-section, .pr-emergency { break-inside: avoid; }
+  .pr-section h2, .pr-block h2 { break-after: avoid; }
+  .pr-table tr { break-inside: avoid; }
+  .pr-evidence-item, .pr-numbered li, .pr-two-col li { break-inside: avoid; }
+  .print-sheet { orphans: 3; widows: 3; }
+}
+
+/* ==========================================================================
+   Readable print type
+   A4 summaries should remain comfortable at arm's length. The sheet may flow
+   to a second page when needed; readability takes priority over squeezing.
+   ========================================================================== */
+
+.print-sheet { font-size: 9.8pt; line-height: 1.58; }
+.pr-brand strong { font-size: 16pt; }
+.pr-brand span { font-size: 6.8pt; color: #836c70; }
+.pr-meta { font-size: 7.3pt; color: #7e686c; line-height: 1.55; }
+.pr-meta strong { font-size: 7.5pt; color: #654b51; }
+.pr-title { padding: 5.5mm 0 3.2mm; }
+.pr-eyebrow { font-size: 6.4pt; }
+.pr-title h1 { font-size: 23pt; line-height: 1.27; }
+.pr-title p { font-size: 9.8pt; line-height: 1.68; }
+.pr-status { gap: 1.7mm; padding-bottom: 3.8mm; }
+.pr-status span { padding: 1.5mm 2.4mm; font-size: 7.9pt; line-height: 1.4; }
+.pr-grid { gap: 4.5mm; margin-top: 3.6mm; }
+.pr-block h2, .pr-section h2 { margin-bottom: 2.4mm; font-size: 9.9pt; }
+.pr-table { font-size: 8.5pt; line-height: 1.5; }
+.pr-table th { padding: 1.5mm 1.7mm; font-size: 7.4pt; }
+.pr-table td { padding: 1.6mm 1.7mm; }
+.pr-table td:nth-child(2) { font-size: 8pt; }
+.pr-small { margin-top: 2mm !important; color: #6f5b5e; font-size: 7.7pt; line-height: 1.55; }
+.pr-direction { padding: 3.8mm; }
+.pr-direction-name { font-size: 15pt; }
+.pr-direction > p { font-size: 8.9pt; line-height: 1.64; }
+.pr-score-line { font-size: 7.8pt; }
+.pr-score-line strong { font-size: 8.4pt; }
+.pr-section { margin-top: 4.2mm; }
+.pr-section > h2 { margin-bottom: 2.3mm; }
+.pr-evidence { gap: 2.1mm; }
+.pr-evidence-marker { font-size: 7.5pt; }
+.pr-evidence-item strong { font-size: 9.2pt; }
+.pr-evidence-item em { font-size: 6.9pt; }
+.pr-evidence-item p { margin-top: .8mm; color: #644f53; font-size: 8.6pt; line-height: 1.62; }
+.pr-two-col { column-gap: 7mm; padding-left: 4.5mm; }
+.pr-two-col li { margin-bottom: 2.1mm; font-size: 8.5pt; line-height: 1.58; }
+.pr-numbered { gap: 1.8mm; padding-left: 5mm; }
+.pr-numbered li { font-size: 8.6pt; line-height: 1.6; }
+.pr-numbered li > em { font-size: 6.9pt; }
+.pr-numbered li > span { margin-top: .5mm; font-size: 7.9pt; color: #6e595d; }
+.pr-numbered-compact li { font-size: 8.5pt; }
+.pr-safety-list { padding-left: 4.5mm; }
+.pr-safety-list li { margin-bottom: 1.9mm; font-size: 8.4pt; line-height: 1.58; }
+.pr-emergency { padding: 3mm 3.7mm; }
+.pr-emergency p { font-size: 8.5pt; line-height: 1.62; }
+.pr-emergency .pr-fineprint { margin-top: 2mm !important; padding-top: 1.5mm; font-size: 7.3pt; line-height: 1.5; }
+@media print {
+  .pr-section { break-inside: avoid; }
+  .print-sheet { font-size: 9.8pt; }
+}

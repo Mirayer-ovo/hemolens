@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HemoLens">
+  <defs>
+    <linearGradient id="bg" x1="10" y1="4" x2="54" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a33c54"/>
+      <stop offset="1" stop-color="#5c2031"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <circle cx="32" cy="32" r="16.5" fill="none" stroke="#fff7f0" stroke-opacity=".22"/>
+  <path d="M32 14.5c-6.6 8.1-10.8 13.6-10.8 19.2a10.8 10.8 0 1 0 21.6 0c0-5.6-4.2-11.1-10.8-19.2Z" fill="none" stroke="#fff7f0" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M26.6 36.6a5.7 5.7 0 0 0 10.7 0" fill="none" stroke="#f0b4bf" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="32" cy="31.5" r="3.2" fill="#fff7f0"/>
+  <circle cx="47.5" cy="17" r="2.1" fill="#f0b4bf"/>
+</svg>

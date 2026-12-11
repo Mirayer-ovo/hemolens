@@ -1,0 +1,24 @@
+{
+  "name": "hemolens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HemoLens — a privacy-first, explainable adult anemia triage and pattern-interpretation tool.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/engine.test.js",
+    "check": "node --check server.js && node --check public/engine.js && node --check public/app.js && node --check public/theme-boot.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "anemia",
+    "cbc",
+    "clinical-decision-support",
+    "explainable-ai",
+    "bioinformatics",
+    "hematology"
+  ]
+}

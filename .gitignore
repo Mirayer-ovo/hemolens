@@ -1,0 +1,13 @@
+node_modules/
+.qa-tools/
+.vendor-tmp/
+.server.log
+*.log
+.DS_Store
+Thumbs.db
+
+# 课程论文与提交包（不纳入开源仓库）
+课程论文_*.docx
+课程论文_*.pdf
+提交包/
+~$*

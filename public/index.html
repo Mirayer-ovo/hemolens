@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HemoLens 是一个本地运行的成人贫血风险分层与分型解释工具。读取血常规关键指标，给出可能的贫血方向、分型依据、缺失检查和就医建议。不提供诊断或补铁剂量。">
+  <meta name="theme-color" content="#f7f2ec">
+  <title>HemoLens · 贫血智能分诊与分型解释</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/theme-boot.js?v=20261115b"></script>
+  <link rel="stylesheet" href="/styles.css?v=20261115b">
+  <link rel="stylesheet" href="/results.css?v=20261115b">
+  <link rel="stylesheet" href="/print.css?v=20261115b" media="print">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<noscript><div class="noscript-banner" role="alert">HemoLens 需要在浏览器中启用 JavaScript 才能完成本地分析。数据不会上传。</div></noscript>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="/" aria-label="HemoLens 首页">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M20 7.2c-5.1 6.3-8.3 10.5-8.3 14.8a8.3 8.3 0 1 0 16.6 0c0-4.3-3.2-8.5-8.3-14.8Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M15.9 24.2a4.4 4.4 0 0 0 8.2 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          <circle cx="20" cy="20.3" r="2.5" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-type">
+        <span class="brand-name">Hemo<span class="brand-serif">Lens</span><span class="brand-dot">.</span></span>
+        <span class="brand-sub">ANEMIA TRIAGE STUDIO</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#tool">分诊工具</a>
+      <a href="#patterns">四种方向</a>
+      <a href="#safety">安全边界</a>
+      <a href="#method">推理方法</a>
+    </nav>
+
+    <div class="top-actions">
+      <a class="nav-cta" href="#tool">开始分诊 <i data-lucide="arrow-down-right" aria-hidden="true"></i></a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+        <i data-lucide="moon" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="home-view" id="home-view">
+    <section class="hero" id="tool">
+      <div class="hero-halo" aria-hidden="true"></div>
+      <div class="hero-cell hero-cell-a" aria-hidden="true"></div>
+      <div class="hero-cell hero-cell-b" aria-hidden="true"></div>
+      <div class="hero-cell hero-cell-c" aria-hidden="true"></div>
+      <div class="container hero-shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-pulse"></span> ADULT CBC · EXPLAINABLE TRIAGE</div>
+          <div class="hero-serif">Read the blood. Find the direction.</div>
+          <h1>别让“贫血”，<br><span class="headline-accent">遮住真正的方向。</span></h1>
+          <p class="hero-lede">输入血红蛋白、MCV、RDW 等血常规关键指标。HemoLens 把数值翻译成形态线索，提示可能需要优先评估的贫血方向、还缺什么检查，以及何时应该尽快就医。</p>
+          <ul class="hero-points" aria-label="产品原则">
+            <li><i data-lucide="shield-check" aria-hidden="true"></i><span><strong>本地计算</strong>不上传、不保存血常规数据</span></li>
+            <li><i data-lucide="scan-line" aria-hidden="true"></i><span><strong>证据可追溯</strong>每个方向都展示支持线索</span></li>
+            <li><i data-lucide="circle-slash-2" aria-hidden="true"></i><span><strong>不做处方</strong>不推荐补铁剂量或自行用药</span></li>
+          </ul>
+          <div class="hero-footnote">
+            <span class="medical-note"><i data-lucide="info" aria-hidden="true"></i> 成人（≥18 岁）健康教育与就医沟通工具</span>
+          </div>
+        </div>
+
+        <div class="workbench-wrap">
+          <div class="workbench-card">
+            <div class="workbench-top">
+              <div class="workbench-label"><span class="specimen-dot"></span> SPECIMEN INTAKE · CBC</div>
+              <div class="local-badge"><i data-lucide="lock-keyhole" aria-hidden="true"></i> 仅在本机运行</div>
+            </div>
+            <div class="workbench-title-row">
+              <div>
+                <h2>输入一份血常规</h2>
+                <p>先填 4 个关键指标；有更多化验时可以继续补充。</p>
+              </div>
+              <span class="engine-pill"><span></span>可解释推理引擎</span>
+            </div>
+
+            <div class="demo-row">
+              <span class="demo-label">教学示例</span>
+              <button type="button" class="demo-chip" data-example="ida"><span>IDA</span> 缺铁型</button>
+              <button type="button" class="demo-chip" data-example="megaloblastic"><span>B12</span> 巨幼型</button>
+              <button type="button" class="demo-chip" data-example="hemolytic"><span>HEM</span> 溶血型</button>
+              <button type="button" class="demo-chip demo-more" data-example-menu aria-expanded="false" aria-controls="demo-menu">更多 <i data-lucide="chevron-down" aria-hidden="true"></i></button>
+              <div class="demo-menu" id="demo-menu" role="group" aria-label="更多教学示例" hidden>
+                <button type="button" data-example="acd"><span>ACD</span> 慢性病型</button>
+                <button type="button" data-example="thalassemia"><span>THAL</span> 地贫线索</button>
+                <button type="button" data-example="normal"><span>NORM</span> 无贫血</button>
+                <p>教学示例均为虚构数据，不可用于自我诊断。</p>
+              </div>
+            </div>
+
+            <form id="analysis-form" novalidate autocomplete="off">
+              <div class="form-error form-error-top" id="form-error" role="alert" hidden><i data-lucide="alert-circle" aria-hidden="true"></i><span></span></div>
+
+              <section class="form-section" aria-labelledby="basic-info-heading">
+                <div class="form-section-head">
+                  <span class="step-index">01</span>
+                  <div><h3 id="basic-info-heading">基本信息</h3><p>仅用于选择成人的贫血参考阈值。</p></div>
+                </div>
+                <div class="basic-grid">
+                  <fieldset class="field-group sex-group">
+                    <legend class="field-label">生理性别 <span class="field-hint">按化验单参考范围选择</span></legend>
+                    <div class="sex-options">
+                      <label class="choice-tile" data-sex-value="female">
+                        <input type="radio" name="sex" value="female" required>
+                        <span class="choice-marker" aria-hidden="true"></span>
+                        <span>女性</span>
+                      </label>
+                      <label class="choice-tile" data-sex-value="male">
+                        <input type="radio" name="sex" value="male" required>
+                        <span class="choice-marker" aria-hidden="true"></span>
+                        <span>男性</span>
+                      </label>
+                    </div>
+                    <span class="field-error" data-error-for="sex"></span>
+                  </fieldset>
+                  <label class="lab-field age-field" for="age">
+                    <span class="field-label">年龄 <span class="field-hint">成人 ≥18 岁</span></span>
+                    <span class="input-shell">
+                      <input id="age" name="age" type="number" min="18" max="120" step="1" inputmode="numeric" placeholder="例如 34" required>
+                      <span class="unit">岁</span>
+                    </span>
+                    <span class="field-error" data-error-for="age"></span>
+                  </label>
+                </div>
+                <label class="pregnancy-toggle" id="pregnancy-row" for="pregnant" hidden>
+                  <span class="toggle-copy"><strong>妊娠期</strong><small>采用妊娠期成人女性阈值</small></span>
+                  <input id="pregnant" name="pregnant" type="checkbox">
+                  <span class="switch" aria-hidden="true"></span>
+                </label>
+              </section>
+
+              <section class="form-section" aria-labelledby="cbc-heading">
+                <div class="form-section-head">
+                  <span class="step-index">02</span>
+                  <div><h3 id="cbc-heading">血常规核心指标</h3><p>血常规原单上的数值即可，不需要换算。</p></div>
+                </div>
+
+                <div class="hb-hero-field">
+                  <label class="hb-field-label" for="hb">血红蛋白 <span class="lab-code">HGB</span></label>
+                  <div class="hb-input-row">
+                    <span class="hb-input-shell">
+                      <input id="hb" name="hb" type="number" min="1" max="300" step="0.1" inputmode="decimal" placeholder="例如 92" required>
+                      <span class="hb-unit-label" id="hb-unit-label">g/L</span>
+                    </span>
+                    <div class="unit-toggle" role="group" aria-label="血红蛋白单位">
+                      <button type="button" class="is-active" data-hb-unit="g/L">g/L</button>
+                      <button type="button" data-hb-unit="g/dL">g/dL</button>
+                    </div>
+                  </div>
+                  <div class="hb-live" id="hb-live"><span class="live-dot"></span><span id="hb-live-text">填写血红蛋白后，显示与成人阈值的对比</span></div>
+                  <span class="field-error" data-error-for="hb"></span>
+                </div>
+
+                <div class="lab-grid">
+                  <label class="lab-field" for="mcv">
+                    <span class="field-label">平均红细胞体积 <span class="lab-code">MCV</span></span>
+                    <span class="input-shell">
+                      <input id="mcv" name="mcv" type="number" min="30" max="180" step="0.1" inputmode="decimal" placeholder="例如 72" required>
+                      <span class="unit">fL</span>
+                    </span>
+                    <span class="field-hint">常见参考：80–100 fL</span>
+                    <span class="field-error" data-error-for="mcv"></span>
+                  </label>
+                  <label class="lab-field" for="rbc">
+                    <span class="field-label">红细胞计数 <span class="lab-code">RBC</span><span class="optional-mark">可选</span></span>
+                    <span class="input-shell">
+                      <input id="rbc" name="rbc" type="number" min="0.3" max="12" step="0.01" inputmode="decimal" placeholder="例如 4.9">
+                      <span class="unit">×10¹²/L</span>
+                    </span>
+                    <span class="field-hint">用于计算 MCH 与 Mentzer 指数</span>
+                    <span class="field-error" data-error-for="rbc"></span>
+                  </label>
+                  <label class="lab-field" for="rdw">
+                    <span class="field-label">红细胞分布宽度 <span class="lab-code">RDW-CV</span><span class="optional-mark">可选</span></span>
+                    <span class="input-shell">
+                      <input id="rdw" name="rdw" type="number" min="5" max="40" step="0.1" inputmode="decimal" placeholder="例如 16.8">
+                      <span class="unit">%</span>
+                    </span>
+                    <span class="field-hint">常见参考：约 11.5–14.5%</span>
+                    <span class="field-error" data-error-for="rdw"></span>
+                  </label>
+                  <div class="field-note-card">
+                    <i data-lucide="info" aria-hidden="true"></i>
+                    <p><strong>血常规能够分层，但不能单独定因。</strong>铁蛋白、B12/叶酸或溶血指标越完整，分型提示越有依据。</p>
+                  </div>
+                </div>
+              </section>
+
+              <details class="optional-panel" id="labs-panel">
+                <summary>
+                  <span class="optional-summary-left"><i data-lucide="flask-conical" aria-hidden="true"></i><span><strong>补充化验</strong><small>可选 · 有结果再填，可留空</small></span></span>
+                  <span class="optional-summary-right"><span class="optional-count" id="optional-count">0 项已填</span><i data-lucide="chevron-down" aria-hidden="true"></i></span>
+                </summary>
+                <div class="optional-content">
+                  <fieldset class="lab-cluster">
+                    <legend><span>其他血常规</span><small>帮助发现两系异常</small></legend>
+                    <div class="mini-lab-grid">
+                      <label class="lab-field compact" for="mch">
+                        <span class="field-label">MCH <span class="lab-code">MCH</span></span>
+                        <span class="input-shell"><input id="mch" name="mch" type="number" min="5" max="60" step="0.1" inputmode="decimal" placeholder="可选"><span class="unit">pg</span></span>
+                        <span class="field-hint">留空时可由 HGB/RBC 估算</span>
+                        <span class="field-error" data-error-for="mch"></span>
+                      </label>
+                      <label class="lab-field compact" for="wbc">
+                        <span class="field-label">白细胞 <span class="lab-code">WBC</span></span>
+                        <span class="input-shell"><input id="wbc" name="wbc" type="number" min="0.05" max="200" step="0.1" inputmode="decimal" placeholder="可选"><span class="unit">×10⁹/L</span></span>
+                        <span class="field-error" data-error-for="wbc"></span>
+                      </label>
+                      <label class="lab-field compact" for="plt">
+                        <span class="field-label">血小板 <span class="lab-code">PLT</span></span>
+                        <span class="input-shell"><input id="plt" name="plt" type="number" min="1" max="2000" step="1" inputmode="numeric" placeholder="可选"><span class="unit">×10⁹/L</span></span>
+                        <span class="field-error" data-error-for="plt"></span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="lab-cluster">
+                    <legend><span>铁代谢与炎症</span><small>区分缺铁与慢性病贫血</small></legend>
+                    <div class="mini-lab-grid">
+                      <label class="lab-field compact" for="ferritin">
+                        <span class="field-label">铁蛋白 <span class="lab-code">Ferritin</span></span>
+                        <span class="input-shell"><input id="ferritin" name="ferritin" type="number" min="0" max="10000" step="0.1" inputmode="decimal" placeholder="可选"><span class="unit">ng/mL</span></span>
+                        <span class="field-error" data-error-for="ferritin"></span>
+                      </label>
+                      <label class="lab-field compact" for="tsat">
+                        <span class="field-label">转铁蛋白饱和度 <span class="lab-code">TSAT</span></span>
+                        <span class="input-shell"><input id="tsat" name="tsat" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="可选"><span class="unit">%</span></span>
+                        <span class="field-error" data-error-for="tsat"></span>
+                      </label>
+                      <label class="lab-field compact" for="crp">
+                        <span class="field-label">C 反应蛋白 <span class="lab-code">CRP</span></span>
+                        <span class="input-shell"><input id="crp" name="crp" type="number" min="0" max="800" step="0.1" inputmode="decimal" placeholder="可选"><span class="unit">mg/L</span></span>
+                        <span class="field-error" data-error-for="crp"></span>
+                      </label>
+                      <label class="lab-field compact" for="creatinine">
+                        <span class="field-label">肌酐 <span class="lab-code">Cr</span></span>
+                        <span class="input-shell"><input id="creatinine" name="creatinine" type="number" min="10" max="2000" step="1" inputmode="numeric" placeholder="可选"><span class="unit">μmol/L</span></span>
+                        <span class="field-error" data-error-for="creatinine"></span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="lab-cluster">
+                    <legend><span>维生素</span><small>大细胞与高 RDW 时尤其重要</small></legend>
+                    <div class="mini-lab-grid">
+                      <label class="lab-field compact" for="b12">
+                        <span class="field-label">维生素 B12 <span class="lab-code">B12</span></span>
+                        <span class="input-shell"><input id="b12" name="b12" type="number" min="0" max="5000" step="1" inputmode="numeric" placeholder="可选"><span class="unit">pg/mL</span></span>
+                        <span class="field-error" data-error-for="b12"></span>
+                      </label>
+                      <label class="lab-field compact" for="folate">
+                        <span class="field-label">叶酸 <span class="lab-code">Folate</span></span>
+                        <span class="input-shell"><input id="folate" name="folate" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="可选"><span class="unit">ng/mL</span></span>
+                        <span class="field-error" data-error-for="folate"></span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="lab-cluster">
+                    <legend><span>溶血相关</span><small>请按原报告的参考范围解读</small></legend>
+                    <div class="mini-lab-grid four">
+                      <label class="lab-field compact" for="reticulocyte">
+                        <span class="field-label">网织红细胞 <span class="lab-code">RETIC</span></span>
+                        <span class="input-shell"><input id="reticulocyte" name="reticulocyte" type="number" min="0" max="60" step="0.1" inputmode="decimal" placeholder="可选"><span class="unit">%</span></span>
+                        <span class="field-error" data-error-for="reticulocyte"></span>
+                      </label>
+                      <label class="lab-field compact" for="bilirubin">
+                        <span class="field-label">总胆红素 <span class="lab-code">TBIL</span></span>
+                        <span class="input-shell"><input id="bilirubin" name="bilirubin" type="number" min="0" max="1500" step="0.1" inputmode="decimal" placeholder="可选"><span class="unit">μmol/L</span></span>
+                        <span class="field-error" data-error-for="bilirubin"></span>
+                      </label>
+                      <label class="lab-field compact" for="ldh">
+                        <span class="field-label">乳酸脱氢酶 <span class="lab-code">LDH</span></span>
+                        <span class="input-shell"><input id="ldh" name="ldh" type="number" min="0" max="20000" step="1" inputmode="numeric" placeholder="可选"><span class="unit">U/L</span></span>
+                        <span class="field-error" data-error-for="ldh"></span>
+                      </label>
+                      <label class="lab-field compact" for="haptoglobin">
+                        <span class="field-label">结合珠蛋白 <span class="lab-code">Hp</span></span>
+                        <span class="input-shell"><input id="haptoglobin" name="haptoglobin" type="number" min="0" max="10" step="0.01" inputmode="decimal" placeholder="可选"><span class="unit">g/L</span></span>
+                        <span class="field-error" data-error-for="haptoglobin"></span>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <p class="unit-note"><i data-lucide="refresh-cw" aria-hidden="true"></i> 不同医院单位可能不同；若单位不一致，请先换算或让医生协助读取。</p>
+                </div>
+              </details>
+
+              <details class="optional-panel" id="clues-panel">
+                <summary>
+                  <span class="optional-summary-left"><i data-lucide="list-checks" aria-hidden="true"></i><span><strong>症状与病史</strong><small>可选 · 帮助识别风险线索</small></span></span>
+                  <span class="optional-summary-right"><span class="optional-count" id="clues-count">0 项已选</span><i data-lucide="chevron-down" aria-hidden="true"></i></span>
+                </summary>
+                <div class="optional-content">
+                  <fieldset class="clue-cluster">
+                    <legend><span>近期症状</span><small>如有急性症状，请优先就医</small></legend>
+                    <div class="clue-grid">
+                      <label class="clue-chip"><input type="checkbox" name="symptoms" value="fatigue"><span>乏力</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="symptoms" value="exertional_dyspnea"><span>活动后气短</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="symptoms" value="palpitations"><span>心悸</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="symptoms" value="dizziness"><span>头晕</span></label>
+                      <label class="clue-chip is-alert"><input type="checkbox" name="symptoms" value="chest_pain"><span>胸痛</span></label>
+                      <label class="clue-chip is-alert"><input type="checkbox" name="symptoms" value="syncope"><span>晕厥 / 眼前发黑</span></label>
+                      <label class="clue-chip is-alert"><input type="checkbox" name="symptoms" value="resting_dyspnea"><span>静息呼吸困难</span></label>
+                      <label class="clue-chip is-alert"><input type="checkbox" name="symptoms" value="confusion"><span>意识模糊</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="symptoms" value="jaundice"><span>黄疸</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="symptoms" value="dark_urine"><span>深色尿</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="symptoms" value="paresthesia"><span>手脚麻木</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="symptoms" value="weight_loss"><span>近期消瘦</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="symptoms" value="night_sweats"><span>夜间盗汗</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="symptoms" value="fever"><span>发热</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="symptoms" value="bleeding"><span>近期明显出血</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="clue-cluster">
+                    <legend><span>病史与风险线索</span><small>只勾选明确了解的信息</small></legend>
+                    <div class="clue-grid">
+                      <label class="clue-chip"><input type="checkbox" name="histories" value="heavy_periods"><span>月经量多</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="histories" value="gi_bleeding"><span>黑便 / 便血 / 呕血史</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="histories" value="vegan"><span>长期素食 / 纯素</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="histories" value="thal_family"><span>地贫家族史</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="histories" value="chronic_inflammation"><span>慢性炎症 / 自身免疫病</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="histories" value="ckd"><span>慢性肾病</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="histories" value="alcohol"><span>长期大量饮酒</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="histories" value="thyroid_liver"><span>甲状腺 / 肝脏疾病</span></label>
+                      <label class="clue-chip"><input type="checkbox" name="histories" value="cytotoxic"><span>化疗 / 骨髓疾病史</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+              </details>
+
+              <button class="submit-button" id="analyze-button" type="submit">
+                <span class="submit-copy"><strong>读出血常规的方向</strong><small>生成分型线索、证据与下一步建议</small></span>
+                <span class="button-spinner" aria-hidden="true"></span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+              <div class="privacy-note"><i data-lucide="shield-check" aria-hidden="true"></i><span>所有推算在浏览器内完成。刷新页面即清除输入，不使用分析埋点。</span></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metric-ribbon" aria-label="产品定位">
+      <div class="container metric-ribbon-inner">
+        <div><span class="ribbon-kicker">NOT A DIAGNOSIS</span><strong>分层方向</strong><small>先看是不是贫血、像哪一类</small></div>
+        <div><span class="ribbon-kicker">NOT A PRESCRIPTION</span><strong>不做用药建议</strong><small>尤其不推荐自行补铁</small></div>
+        <div><span class="ribbon-kicker">PRIVACY FIRST</span><strong>本地计算</strong><small>血常规数据不离开浏览器</small></div>
+        <div><span class="ribbon-kicker">EVIDENCE FIRST</span><strong>解释每一步</strong><small>证据、缺口和不确定性都展示</small></div>
+      </div>
+    </section>
+
+    <section class="patterns-section section-pad" id="patterns">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="serif-kicker">READ THE PATTERN</span>
+            <h2>血常规只说了“贫血”，<br>HemoLens 帮你看下一步。</h2>
+          </div>
+          <p>红细胞的大小、颜色和大小差异，能把贫血拆成几条不同方向。它不能代替铁蛋白、B12 或溶血检查，但能帮助你和医生更快问对问题。</p>
+        </div>
+        <div class="pattern-grid">
+          <article class="pattern-card pattern-iron">
+            <div class="pattern-top"><span class="pattern-code">MICROCYTIC</span><span class="pattern-index">01</span></div>
+            <div class="pattern-icon"><i data-lucide="droplets" aria-hidden="true"></i></div>
+            <h3>小细胞 · 缺铁方向</h3>
+            <p>MCV 偏低、MCH 偏低、RDW 升高时，需要优先确认铁储备。月经过多和消化道失血是常见线索。</p>
+            <div class="pattern-foot"><span>关键检查</span><strong>铁蛋白 · TSAT · CRP</strong></div>
+          </article>
+          <article class="pattern-card pattern-vitamin">
+            <div class="pattern-top"><span class="pattern-code">MACROCYTIC</span><span class="pattern-index">02</span></div>
+            <div class="pattern-icon"><i data-lucide="sun" aria-hidden="true"></i></div>
+            <h3>大细胞 · 巨幼方向</h3>
+            <p>MCV 偏高、RDW 升高、伴手脚麻木或长期纯素饮食时，需要评估维生素 B12 与叶酸。</p>
+            <div class="pattern-foot"><span>关键检查</span><strong>B12 · 叶酸 · 外周血涂片</strong></div>
+          </article>
+          <article class="pattern-card pattern-hemolysis">
+            <div class="pattern-top"><span class="pattern-code">HEMOLYTIC</span><span class="pattern-index">03</span></div>
+            <div class="pattern-icon"><i data-lucide="sparkles" aria-hidden="true"></i></div>
+            <h3>正细胞 · 溶血线索</h3>
+            <p>贫血伴网织红细胞高、胆红素或 LDH 升高、结合珠蛋白降低时，需要评估红细胞是否被过早破坏。</p>
+            <div class="pattern-foot"><span>关键检查</span><strong>网织红 · 胆红素 · DAT</strong></div>
+          </article>
+          <article class="pattern-card pattern-chronic">
+            <div class="pattern-top"><span class="pattern-code">NORMOCYTIC</span><span class="pattern-index">04</span></div>
+            <div class="pattern-icon"><i data-lucide="activity" aria-hidden="true"></i></div>
+            <h3>正细胞 · 慢性病方向</h3>
+            <p>慢性炎症、肾病或系统性疾病会影响铁利用和红细胞生成。铁蛋白高并不一定代表铁充足。</p>
+            <div class="pattern-foot"><span>关键检查</span><strong>CRP · 肾功能 · 铁利用</strong></div>
+          </article>
+        </div>
+        <div class="pattern-caveat"><i data-lucide="info" aria-hidden="true"></i><span>贫血类型可以重叠：缺铁和慢性炎症可以同时存在，缺铁也可能掩盖 B12 缺乏的大细胞改变。因此应把血常规当作起点，而不是结论。</span></div>
+      </div>
+    </section>
+
+    <section class="reasoning-section">
+      <div class="container reasoning-grid">
+        <div>
+          <span class="serif-kicker">HOW IT THINKS</span>
+          <h2>不是黑箱打分。<br>每一个提示都有来路。</h2>
+          <p class="reasoning-lede">HemoLens 使用透明的临床规则和证据加权，而不是一个无法解释的“贫血概率”。它会区分“模式吻合”和“诊断确定性”，并主动提示缺少哪一块拼图。</p>
+          <div class="reasoning-badge"><i data-lucide="git-branch" aria-hidden="true"></i><span>可解释决策支持 · 非临床验证诊断模型</span></div>
+        </div>
+        <ol class="reasoning-steps">
+          <li><span>01</span><div><strong>先判断是否贫血</strong><p>根据生理性别和妊娠状态使用成人血红蛋白阈值，并给出 WHO 严重度分层。</p></div></li>
+          <li><span>02</span><div><strong>再看红细胞形态</strong><p>用 MCV、MCH、RDW 和 Mentzer 指数形成小细胞、正细胞、大细胞的初步方向。</p></div></li>
+          <li><span>03</span><div><strong>叠加化验与病史</strong><p>铁代谢、B12/叶酸、溶血和炎症指标会改变各方向的支持度，矛盾时不会强行下结论。</p></div></li>
+          <li><span>04</span><div><strong>提示不确定性与风险</strong><p>输出还缺的检查、建议就医的速度和需要立刻处理的危险信号。</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="safety-section section-pad" id="safety">
+      <div class="container">
+        <div class="safety-inner">
+          <div class="safety-copy">
+            <span class="serif-kicker light">BEFORE YOU ACT</span>
+            <h2>先分清方向，<br>再决定补什么。</h2>
+            <p>缺铁、B12 缺乏、溶血和慢性病贫血的处理方式并不相同。没有确认缺铁就自行补铁，可能无效，也可能延误真正的原因。</p>
+            <div class="safety-actions">
+              <span><i data-lucide="x" aria-hidden="true"></i> 不提供补铁剂量</span>
+              <span><i data-lucide="x" aria-hidden="true"></i> 不替代医生判断</span>
+              <span><i data-lucide="x" aria-hidden="true"></i> 不忽略急性症状</span>
+            </div>
+          </div>
+          <div class="safety-list">
+            <div><span>01</span><p><strong>先确认“缺铁”，再谈补铁。</strong>铁蛋白、TSAT 与 CRP 往往需要一起解释；炎症时铁蛋白可能被抬高。</p></div>
+            <div><span>02</span><p><strong>B12 与叶酸要一起看。</strong>神经症状和 B12 缺乏需要及时评估；单独补叶酸可能掩盖问题。</p></div>
+            <div><span>03</span><p><strong>重度贫血或急性症状优先就医。</strong>胸痛、晕厥、静息呼吸困难、活动性大出血需要急诊，而不是在线分型。</p></div>
+            <div><span>04</span><p><strong>这是一份沟通材料，不是诊断书。</strong>请把完整血常规、药物史和症状带给医生。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section section-pad" id="method">
+      <div class="container">
+        <div class="section-heading method-heading">
+          <div>
+            <span class="serif-kicker">MODEL CARD · V1.0</span>
+            <h2>知道它能做什么，<br>也知道它不能做什么。</h2>
+          </div>
+          <p>HemoLens 的定位是成人血液检查结果的解释与就医导航。它不处理儿童、孕产妇急症、急性大出血或危重患者。</p>
+        </div>
+        <div class="method-grid">
+          <article class="method-card">
+            <div class="method-card-head"><i data-lucide="scale" aria-hidden="true"></i><h3>适用</h3></div>
+            <ul><li>18 岁及以上成人</li><li>已有血红蛋白与 MCV 的常规血常规</li><li>希望理解“下一步该查什么”的普通用户</li><li>与医生沟通前的结果梳理</li></ul>
+          </article>
+          <article class="method-card">
+            <div class="method-card-head"><i data-lucide="circle-slash-2" aria-hidden="true"></i><h3>不适用</h3></div>
+            <ul><li>儿童、孕妇急性并发症或危重患者</li><li>急性大出血、休克、胸痛或晕厥</li><li>已确诊血液系统肿瘤的随访决策</li><li>任何处方、补剂剂量或停药决定</li></ul>
+          </article>
+          <article class="method-card">
+            <div class="method-card-head"><i data-lucide="book-open" aria-hidden="true"></i><h3>方法边界</h3></div>
+            <ul><li>WHO 成人贫血阈值与严重度分层</li><li>规则 + 证据权重的可解释推理</li><li>匹配指数≠患病概率，未经临床验证</li><li>参考范围需以原化验单为准</li></ul>
+          </article>
+          <article class="method-card method-highlight">
+            <div class="method-card-head"><i data-lucide="lock-keyhole" aria-hidden="true"></i><h3>隐私承诺</h3></div>
+            <p>所有输入和分析在浏览器内完成。页面不加载统计脚本、不上传血常规、不设置分析追踪，也不把结果写入 URL。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="result-view" id="result-view" hidden>
+    <div class="container">
+      <div class="result-toolbar">
+        <button class="back-link" id="edit-assessment" type="button" aria-label="修改指标"><i data-lucide="arrow-left" aria-hidden="true"></i><span>修改指标</span></button>
+        <div class="result-toolbar-actions">
+          <button class="button button-quiet" id="clear-result" type="button" aria-label="清除本页输入和结果"><i data-lucide="trash-2" aria-hidden="true"></i><span>清除数据</span></button>
+          <button class="button button-quiet" id="copy-summary" type="button" aria-label="复制摘要"><i data-lucide="copy" aria-hidden="true"></i><span>复制摘要</span></button>
+          <button class="button button-quiet" id="export-json" type="button" aria-label="导出结构化结果"><i data-lucide="braces" aria-hidden="true"></i><span class="tool-label-long">导出 JSON</span><span class="tool-label-short">JSON</span></button>
+          <button class="button button-print" id="print-summary" type="button" aria-label="打印或导出 PDF"><i data-lucide="printer" aria-hidden="true"></i><span class="tool-label-long">打印 / 导出 PDF</span><span class="tool-label-short">打印</span></button>
+        </div>
+      </div>
+      <div id="result-main"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="HemoLens 首页">
+        <span class="logo-mark logo-mark-small" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 7.2c-5.1 6.3-8.3 10.5-8.3 14.8a8.3 8.3 0 1 0 16.6 0c0-4.3-3.2-8.5-8.3-14.8Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M15.9 24.2a4.4 4.4 0 0 0 8.2 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="20" cy="20.3" r="2.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-type"><span class="brand-name">Hemo<span class="brand-serif">Lens</span><span class="brand-dot">.</span></span><span class="brand-sub">ANEMIA TRIAGE STUDIO</span></span>
+      </a>
+      <p>把血常规翻译成方向，<br>把下一步交给医生一起决定。</p>
+    </div>
+    <div class="footer-columns">
+      <div><span>工具</span><a href="#tool">开始分诊</a><a href="#patterns">四种方向</a><a href="#method">模型说明</a></div>
+      <div><span>安全</span><a href="#safety">安全边界</a><span class="footer-muted">不提供诊断或处方<br>急症请立即就医</span></div>
+      <div><span>技术</span><span class="footer-muted">本地规则推理<br>无第三方分析接口</span><span class="footer-muted">© <span id="footer-year">2026</span> HemoLens</span></div>
+    </div>
+  </div>
+  <div class="container footer-disclaimer">
+    <span>医疗免责声明：HemoLens 仅供健康教育和就医沟通使用，不构成诊断、处方、治疗或急救建议。贫血的确诊需要医生结合完整病史、体检和实验室检查。出现胸痛、晕厥、静息呼吸困难或活动性大出血，请立即寻求急诊帮助。</span>
+    <span>MODEL V1.0 · ADULT ONLY</span>
+  </div>
+</footer>
+
+<div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+<section class="print-root" id="print-root" aria-hidden="true"></section>
+
+<script src="/vendor/lucide.min.js"></script>
+<script src="/vendor/echarts.min.js"></script>
+<script src="/engine.js?v=20261115b"></script>
+<script src="/app.js?v=20261115b"></script>
+</body>
+</html>
