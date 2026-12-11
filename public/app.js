@@ -61,6 +61,7 @@
     if (!dom.form) return;
     setFooterYear();
     setupTheme();
+    setupPageNav();
     setupForm();
     setupDemoMenu();
     setupToolbar();
@@ -211,6 +212,72 @@
   /* ---------------------------------------------------------------------- */
   /* Theme                                                                  */
   /* ---------------------------------------------------------------------- */
+
+  /* ---------------------------------------------------------------------- */
+  /* Page navigation（分页：分诊工具 / 四种方向 / 安全边界 / 推理方法）        */
+  /* ---------------------------------------------------------------------- */
+
+  const PAGE_NAMES = ['tool', 'patterns', 'safety', 'method'];
+  const PAGE_TITLES = {
+    tool: '分诊工具',
+    patterns: '四种方向',
+    safety: '安全边界',
+    method: '推理方法'
+  };
+
+  function normalizePage(raw) {
+    const name = String(raw || '').replace(/^#\/?/, '').trim();
+    return PAGE_NAMES.includes(name) ? name : 'tool';
+  }
+
+  function showHomePage(name, options = {}) {
+    const target = normalizePage(name);
+
+    if (dom.resultView && !dom.resultView.hidden) {
+      disposeCharts();
+      state.currentResult = null;
+      dom.resultView.hidden = true;
+      dom.homeView.hidden = false;
+      dom.printRoot.innerHTML = '';
+      document.body.classList.remove('result-mode');
+    }
+
+    document.body.dataset.page = target;
+
+    document.querySelectorAll('a[href^="#/"]').forEach(link => {
+      const active = normalizePage(link.getAttribute('href')) === target;
+      link.classList.toggle('is-active', active);
+      if (link.closest('.main-nav')) {
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+    });
+
+    document.title = target === 'tool' ? BASE_TITLE : `${PAGE_TITLES[target]} · HemoLens`;
+
+    if (options.scroll !== false) {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
+    if (options.updateHash !== false) {
+      const hash = `#/${target}`;
+      if (window.location.hash !== hash) window.history.replaceState(null, '', hash);
+    }
+  }
+
+  function setupPageNav() {
+    showHomePage(window.location.hash, { scroll: false, updateHash: false });
+
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#/"]');
+      if (!link) return;
+      event.preventDefault();
+      showHomePage(link.getAttribute('href'));
+    });
+
+    window.addEventListener('hashchange', () => {
+      showHomePage(window.location.hash, { updateHash: false });
+    });
+  }
 
   function setupTheme() {
     const stored = readStoredTheme();
@@ -2164,6 +2231,9 @@
     dom.printRoot.innerHTML = '';
     document.body.classList.remove('result-mode');
     document.title = BASE_TITLE;
+    if (window.location.hash && window.location.hash !== '#/tool') {
+      window.history.replaceState(null, '', '#/tool');
+    }
     if (!options.reset) window.scrollTo(0, 0);
     window.requestAnimationFrame(() => {
       const first = dom.form.querySelector('input[name="sex"]:checked') || dom.hb;

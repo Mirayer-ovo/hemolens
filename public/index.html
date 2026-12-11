@@ -7,12 +7,12 @@
   <meta name="theme-color" content="#f7f2ec">
   <title>HemoLens · 贫血智能分诊与分型解释</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script src="/theme-boot.js?v=20261115b"></script>
-  <link rel="stylesheet" href="/styles.css?v=20261115b">
-  <link rel="stylesheet" href="/results.css?v=20261115b">
-  <link rel="stylesheet" href="/print.css?v=20261115b" media="print">
+  <script src="/theme-boot.js?v=20261211a"></script>
+  <link rel="stylesheet" href="/styles.css?v=20261211a">
+  <link rel="stylesheet" href="/results.css?v=20261211a">
+  <link rel="stylesheet" href="/print.css?v=20261211a" media="print">
 </head>
-<body>
+<body data-page="tool">
 <a class="skip-link" href="#main">跳到主要内容</a>
 <noscript><div class="noscript-banner" role="alert">HemoLens 需要在浏览器中启用 JavaScript 才能完成本地分析。数据不会上传。</div></noscript>
 
@@ -33,14 +33,14 @@
     </a>
 
     <nav class="main-nav" aria-label="主导航">
-      <a href="#tool">分诊工具</a>
-      <a href="#patterns">四种方向</a>
-      <a href="#safety">安全边界</a>
-      <a href="#method">推理方法</a>
+      <a href="#/tool" data-page-link="tool">分诊工具</a>
+      <a href="#/patterns" data-page-link="patterns">四种方向</a>
+      <a href="#/safety" data-page-link="safety">安全边界</a>
+      <a href="#/method" data-page-link="method">推理方法</a>
     </nav>
 
     <div class="top-actions">
-      <a class="nav-cta" href="#tool">开始分诊 <i data-lucide="arrow-down-right" aria-hidden="true"></i></a>
+      <a class="nav-cta" href="#/tool" data-page-link="tool">开始分诊 <i data-lucide="arrow-down-right" aria-hidden="true"></i></a>
       <button class="icon-button" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
         <i data-lucide="moon" aria-hidden="true"></i>
       </button>
@@ -50,7 +50,7 @@
 
 <main id="main">
   <section class="home-view" id="home-view">
-    <section class="hero" id="tool">
+    <section class="hero" id="tool" data-page="tool">
       <div class="hero-halo" aria-hidden="true"></div>
       <div class="hero-cell hero-cell-a" aria-hidden="true"></div>
       <div class="hero-cell hero-cell-b" aria-hidden="true"></div>
@@ -351,7 +351,7 @@
       </div>
     </section>
 
-    <section class="metric-ribbon" aria-label="产品定位">
+    <section class="metric-ribbon" aria-label="产品定位" data-page="tool">
       <div class="container metric-ribbon-inner">
         <div><span class="ribbon-kicker">NOT A DIAGNOSIS</span><strong>分层方向</strong><small>先看是不是贫血、像哪一类</small></div>
         <div><span class="ribbon-kicker">NOT A PRESCRIPTION</span><strong>不做用药建议</strong><small>尤其不推荐自行补铁</small></div>
@@ -360,7 +360,7 @@
       </div>
     </section>
 
-    <section class="patterns-section section-pad" id="patterns">
+    <section class="patterns-section section-pad" id="patterns" data-page="patterns">
       <div class="container">
         <div class="section-heading">
           <div>
@@ -403,7 +403,7 @@
       </div>
     </section>
 
-    <section class="reasoning-section">
+    <section class="reasoning-section" data-page="method">
       <div class="container reasoning-grid">
         <div>
           <span class="serif-kicker">HOW IT THINKS</span>
@@ -420,7 +420,7 @@
       </div>
     </section>
 
-    <section class="safety-section section-pad" id="safety">
+    <section class="safety-section section-pad" id="safety" data-page="safety">
       <div class="container">
         <div class="safety-inner">
           <div class="safety-copy">
@@ -443,7 +443,7 @@
       </div>
     </section>
 
-    <section class="method-section section-pad" id="method">
+    <section class="method-section section-pad" id="method" data-page="method">
       <div class="container">
         <div class="section-heading method-heading">
           <div>
@@ -506,8 +506,8 @@
       <p>把血常规翻译成方向，<br>把下一步交给医生一起决定。</p>
     </div>
     <div class="footer-columns">
-      <div><span>工具</span><a href="#tool">开始分诊</a><a href="#patterns">四种方向</a><a href="#method">模型说明</a></div>
-      <div><span>安全</span><a href="#safety">安全边界</a><span class="footer-muted">不提供诊断或处方<br>急症请立即就医</span></div>
+      <div><span>工具</span><a href="#/tool">开始分诊</a><a href="#/patterns">四种方向</a><a href="#/method">模型说明</a></div>
+      <div><span>安全</span><a href="#/safety" data-page-link="safety">安全边界</a><span class="footer-muted">不提供诊断或处方<br>急症请立即就医</span></div>
       <div><span>技术</span><span class="footer-muted">本地规则推理<br>无第三方分析接口</span><span class="footer-muted">© <span id="footer-year">2026</span> HemoLens</span></div>
     </div>
   </div>
@@ -523,7 +523,7 @@
 
 <script src="/vendor/lucide.min.js"></script>
 <script src="/vendor/echarts.min.js"></script>
-<script src="/engine.js?v=20261115b"></script>
-<script src="/app.js?v=20261115b"></script>
+<script src="/engine.js?v=20261211a"></script>
+<script src="/app.js?v=20261211a"></script>
 </body>
 </html>

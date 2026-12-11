@@ -1,4 +1,4 @@
-@font-face {
+﻿@font-face {
   font-family: "Manrope Variable";
   src: url("/assets/fonts/manrope-latin-variable.woff2") format("woff2");
   font-weight: 200 800;
@@ -1367,4 +1367,89 @@ body { font-size: 16px; line-height: 1.7; }
   .demo-chip { font-size: 10.5px; }
   .workbench-label { display: none; }
   .workbench-top { justify-content: flex-end; }
+}
+
+/* ==========================================================================
+   Page navigation（分页浏览）
+   ========================================================================== */
+
+/* 首页被拆成四页：分诊工具 / 四种方向 / 安全边界 / 推理方法。
+   默认由 body[data-page] 决定显示哪一页，无脚本时仍能看到分诊工具。 */
+.home-view > [data-page] { display: none; }
+body[data-page="tool"] .home-view > [data-page="tool"],
+body[data-page="patterns"] .home-view > [data-page="patterns"],
+body[data-page="safety"] .home-view > [data-page="safety"],
+body[data-page="method"] .home-view > [data-page="method"] {
+  display: block;
+  animation: page-enter .42s cubic-bezier(.2, .7, .3, 1) both;
+}
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="tool"] .home-view > [data-page="tool"],
+  body[data-page="patterns"] .home-view > [data-page="patterns"],
+  body[data-page="safety"] .home-view > [data-page="safety"],
+  body[data-page="method"] .home-view > [data-page="method"] { animation: none; }
+}
+
+/* 分页后每页内容变少，撑满一屏，避免底部背景突兀截断 */
+.home-view { min-height: calc(100vh - 96px); display: flex; flex-direction: column; }
+.home-view > [data-page] { flex: 1 0 auto; }
+
+/* 导航当前页 */
+.main-nav a.is-active { color: var(--wine); font-weight: 640; position: relative; }
+.main-nav a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -9px;
+  width: 16px; height: 2px;
+  margin-left: -8px;
+  border-radius: 99px;
+  background: var(--wine);
+}
+
+/* ==========================================================================
+   Ambient background（随页面变化的氛围光）
+   ========================================================================== */
+body[data-page="tool"] {
+  --ambient-1: rgba(137, 46, 69, .085);
+  --ambient-2: rgba(13, 116, 102, .045);
+}
+body[data-page="patterns"] {
+  --ambient-1: rgba(167, 110, 19, .085);
+  --ambient-2: rgba(137, 46, 69, .05);
+}
+body[data-page="safety"] {
+  --ambient-1: rgba(13, 116, 102, .08);
+  --ambient-2: rgba(167, 110, 19, .045);
+}
+body[data-page="method"] {
+  --ambient-1: rgba(36, 94, 132, .075);
+  --ambient-2: rgba(137, 46, 69, .05);
+}
+:root[data-theme="dark"] body[data-page="tool"] {
+  --ambient-1: rgba(184, 75, 99, .16);
+  --ambient-2: rgba(20, 148, 130, .09);
+}
+:root[data-theme="dark"] body[data-page="patterns"] {
+  --ambient-1: rgba(196, 134, 32, .14);
+  --ambient-2: rgba(184, 75, 99, .1);
+}
+:root[data-theme="dark"] body[data-page="safety"] {
+  --ambient-1: rgba(20, 148, 130, .14);
+  --ambient-2: rgba(196, 134, 32, .08);
+}
+:root[data-theme="dark"] body[data-page="method"] {
+  --ambient-1: rgba(64, 128, 176, .16);
+  --ambient-2: rgba(184, 75, 99, .1);
+}
+
+body {
+  background:
+    radial-gradient(1100px 700px at 104% -6%, var(--ambient-1), transparent 62%),
+    radial-gradient(900px 620px at -10% 34%, var(--ambient-2), transparent 66%),
+    var(--page);
+  transition: background-color .5s ease;
 }
