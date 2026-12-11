@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Engine tests on Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Syntax check
+        run: npm run check
+
+      - name: Run rule-engine tests
+        run: npm test
+
+  privacy-guard:
+    name: No outbound health-data endpoint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Fail if the server accepts user input over HTTP
+        run: |
+          if grep -nE "app\.(post|put|patch)\(|req\.on\('data'|req\.on\(\"data\"" server.js; then
+            echo "server.js must stay read-only: it may only serve static files." >&2
+            exit 1
+          fi
+          echo "server.js serves static files only."
