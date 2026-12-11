@@ -1489,3 +1489,37 @@ body {
   background-attachment: fixed, fixed, fixed, scroll;
   transition: background-color .5s ease;
 }
+
+
+/* ==========================================================================
+   Clinical dial（右下角的刻度环装饰）
+   ========================================================================== */
+.ambient-deco {
+  position: fixed;
+  left: -430px;
+  bottom: -450px;
+  width: 1240px;
+  height: 1240px;
+  color: var(--deco-color, var(--wine));
+  opacity: .17;
+  pointer-events: none;
+  z-index: 0;
+  transform: rotate(var(--deco-rotate, 0deg));
+  transition: transform 1.1s cubic-bezier(.2, .7, .3, 1), color .6s ease;
+}
+@media (max-width: 900px) {
+  .ambient-deco { width: 640px; height: 640px; left: -240px; bottom: -240px; opacity: .4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-deco { transition: none; }
+}
+
+body[data-page="tool"] { --deco-color: color-mix(in srgb, var(--wine) 78%, transparent); --deco-rotate: 0deg; }
+body[data-page="patterns"] { --deco-color: color-mix(in srgb, var(--gold) 76%, transparent); --deco-rotate: 5deg; }
+body[data-page="safety"] { --deco-color: color-mix(in srgb, var(--teal) 74%, transparent); --deco-rotate: 10deg; }
+body[data-page="method"] { --deco-color: color-mix(in srgb, var(--info) 74%, transparent); --deco-rotate: 15deg; }
+
+:root[data-theme="dark"] .ambient-deco { opacity: .24; }
+
+/* 内容层压在装饰之上 */
+main, .site-footer { position: relative; z-index: 1; }
